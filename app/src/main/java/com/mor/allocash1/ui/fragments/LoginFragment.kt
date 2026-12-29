@@ -32,6 +32,10 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             if (email.isNotEmpty() && pass.isNotEmpty()) {
                 FireStoreManager.loginUser(email, pass,
                     onSuccess = { navigateToMain() },
+                    onUnverified = {
+                        lblError.visibility = View.VISIBLE
+                        lblError.text = "Please verify your email. Check your inbox for the link."
+                    },
                     onFailure = { error ->
                         lblError.visibility = View.VISIBLE
                         lblError.text = "Invalid email or password"

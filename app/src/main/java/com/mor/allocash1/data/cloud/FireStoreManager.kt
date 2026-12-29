@@ -8,6 +8,7 @@ import com.mor.allocash1.data.local.UserData
 object FireStoreManager {
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
+
     // Variables to track listeners and prevent memory leaks
     private var userProfileListener: com.google.firebase.firestore.ListenerRegistration? = null
     private var actionsListener: com.google.firebase.firestore.ListenerRegistration? = null
@@ -16,12 +17,21 @@ object FireStoreManager {
     // Volatile flag to skip biometric check right after manual login
     var isManualLoginSession: Boolean = false
 
-    // Authenticates user and sets session flag on success.
-    fun loginUser(email: String, pass: String, onSuccess: () -> Unit, onFailure: (String) -> Unit) {
+    // Authenticates user and sets session flag on success. Accounts with an unverified email are signed out.
+    fun loginUser(email: String, pass: String, onSuccess: () -> Unit, onUnverified: () -> Unit, onFailure: (String) -> Unit) {
         auth.signInWithEmailAndPassword(email, pass)
-            .addOnSuccessListener {
-                isManualLoginSession = true
-                onSuccess()
+            .addOnSuccessListener { result ->
+                val user = result.user
+                if (user != null && !user.isEmailVerified) {
+                    // Send a fresh link, since the original one may have expired, and end the session
+                    user.sendEmailVerification().addOnCompleteListener {
+                        auth.signOut()
+                        onUnverified()
+                    }
+                } else {
+                    isManualLoginSession = true
+                    onSuccess()
+                }
             }
             .addOnFailureListener { onFailure(it.message ?: "Login failed") }
     }
@@ -254,7 +264,8 @@ object FireStoreManager {
                         amount = doc.getDouble("amount") ?: 0.0,
                         category = mapCategory(doc.getString("category")),
                         isExpense = doc.getBoolean("isExpense") ?: true,
-                        timestamp = doc.getLong("timestamp") ?: System.currentTimeMillis()
+                        timestamp = doc.getLong("timestamp") ?: System.currentTimeMillis(),
+                        parentAction = doc.getString("parentAction")
                     )
                 } ?: emptyList()
                 onUpdate(transactions)
@@ -296,7 +307,13 @@ object FireStoreManager {
             val calendar = java.util.Calendar.getInstance()
             calendar.set(year, month, 1, 0, 0, 0)
             val start = calendar.timeInMillis
+
             calendar.set(java.util.Calendar.DAY_OF_MONTH, calendar.getActualMaximum(java.util.Calendar.DAY_OF_MONTH))
+            // Set to the very last moment of that day: 23:59:59.999
+            calendar.set(java.util.Calendar.HOUR_OF_DAY, 23)
+            calendar.set(java.util.Calendar.MINUTE, 59)
+            calendar.set(java.util.Calendar.SECOND, 59)
+            calendar.set(java.util.Calendar.MILLISECOND, 999)
             val end = calendar.timeInMillis
 
             db.collection("transactions")
@@ -363,10 +380,19 @@ object FireStoreManager {
             .whereEqualTo("title", oldTitle)
             .get()
             .addOnSuccessListener { snapshots ->
-                for (doc in snapshots) {
-                    db.collection("actions").document(doc.id).update("title", newTitle)
-                }
-                onComplete()
+                if (snapshots.isEmpty) return@addOnSuccessListener onComplete()
+
+                // Transactions point to their budget by title, so both are renamed together
+                db.collection("transactions")
+                    .whereEqualTo("familyId", UserData.familyId ?: email)
+                    .whereEqualTo("parentAction", oldTitle)
+                    .get()
+                    .addOnSuccessListener { transactions ->
+                        val batch = db.batch()
+                        snapshots.forEach { batch.update(it.reference, "title", newTitle) }
+                        transactions.forEach { batch.update(it.reference, "parentAction", newTitle) }
+                        batch.commit().addOnSuccessListener { onComplete() }
+                    }
             }
     }
 

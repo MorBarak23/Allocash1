@@ -46,6 +46,7 @@ class MainActivity : BaseActivity() {
             val dialog = AlertDialog.Builder(context, R.style.CustomDialogTheme)
                 .setTitle("Family Invitation")
                 .setMessage("$from invited you to join their family account. Accept?")
+                .setCancelable(false)
                 .setPositiveButton("Accept") { _, _ ->
                     FireStoreManager.acceptFamilyInvite(inviteData) {
                         FireStoreManager.fetchAndSyncUserProfile {
@@ -57,6 +58,8 @@ class MainActivity : BaseActivity() {
                 .create()
 
             dialog.show()
+
+            dialog.setCanceledOnTouchOutside(false)
 
             dialog.window?.let { window ->
                 val bg = android.graphics.drawable.GradientDrawable().apply {

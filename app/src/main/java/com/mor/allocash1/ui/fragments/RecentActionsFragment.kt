@@ -45,7 +45,8 @@ class RecentActionsFragment : Fragment(R.layout.fragment_recent_actions), OnActi
                             it.displayName == map["category"]
                         } ?: com.mor.allocash1.data.classes.CategoryType.OTHER,
                         isExpense = map["isExpense"] as? Boolean ?: true,
-                        timestamp = (map["timestamp"] as? Long) ?: System.currentTimeMillis()
+                        timestamp = (map["timestamp"] as? Long) ?: System.currentTimeMillis(),
+                        parentAction = map["parentAction"] as? String
                     )
                 }
                 // Sync with DB to allow 7-day filtering logic

@@ -78,7 +78,7 @@
                     android:layout_marginTop="12dp"
                     android:text="$24,562.80"
                     android:textColor="@color/card_white2"
-                    android:textSize="34sp"
+                    android:textSize="30sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/lbl_balance_title" />
@@ -144,7 +144,7 @@
                         android:layout_marginTop="4dp"
                         android:text="$3,240"
                         android:textColor="@color/card_white2"
-                        android:textSize="18sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -181,7 +181,7 @@
                         android:layout_marginTop="4dp"
                         android:text="$5,120"
                         android:textColor="@color/card_white2"
-                        android:textSize="18sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

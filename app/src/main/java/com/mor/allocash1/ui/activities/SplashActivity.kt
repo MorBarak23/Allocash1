@@ -54,12 +54,15 @@ class SplashActivity : AppCompatActivity() {
                 subtitle = "Please authenticate",
                 onSuccess = { startMainActivity() },
                 onError = { _, _ ->
-                    // Fail-safe: Go to main activity
-                    startMainActivity()
+                    // Cancelled or failed: require the password instead
+                    navigateToAuth()
                 }
             )
+        } else if (isBiometricEnabled) {
+            // Smart login is on but unavailable on this device, require the password
+            navigateToAuth()
         } else {
-            // No biometric enabled or supported, go straight to home
+            // Smart login is off, go straight to home
             startMainActivity()
         }
     }

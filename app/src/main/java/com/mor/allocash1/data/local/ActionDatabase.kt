@@ -99,15 +99,16 @@ object ActionDatabase {
         return if (end.month != now.month) now.withDayOfMonth(totalDays) else end
     }
 
-    // Sums transaction totals for a specific category within a defined date range.
+    // Sums transaction totals for a specific budget within a defined date range.
     private fun calculateSpentInPeriod(action: Action, start: LocalDate, end: LocalDate): Double {
         return transactions.filter {
             val tDate = Instant.ofEpochMilli(it.timestamp)
                 .atZone(ZoneId.systemDefault())
                 .toLocalDate()
 
-            // Updated: Matches the action category and its type (Income vs Expense)
+            // Matches the budget itself, so two budgets in the same category stay separate
             it.category == action.category &&
+                    (it.parentAction == null || it.parentAction == action.title) &&
                     it.isExpense == (action.category != CategoryType.INCOME) &&
                     !tDate.isBefore(start) &&
                     !tDate.isAfter(end)

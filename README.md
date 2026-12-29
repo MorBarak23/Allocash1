@@ -1,87 +1,95 @@
-# Allocash - Smart Family Financial Assistant 💰
+# Allocash - Family Budget App for Android
 
-**Allocash** is a comprehensive, high-performance Android application designed to revolutionize how individuals and families manage their finances. Developed with a focus on real-time synchronization, intuitive UX, and data-driven insights.
+Allocash is an Android app for managing personal and family budgets. Family members share the same budgets, and the dashboard updates in real time when one of them adds an expense.
 
----
-
-## 🚀 The Vision & Problem Solver
-Managing daily expenses and family budgets is often scattered across multiple apps or messy spreadsheets. **Allocash** solves this by providing:
-* **Unified Financial View:** See your total balance, monthly savings rate, and budget goals in one place.
-* **Family Transparency:** Real-time synchronization between family members using a shared cloud-based infrastructure.
-* **Proactive Budgeting:** Move from passive tracking to active planning with automated monthly resets and goal-tracking indicators.
+Written in Kotlin with Firebase as the backend.
 
 ---
 
-## ✨ Core Features
+## Features
 
-### 💎 Smart Dashboard
-* **Privacy Mode:** Securely hide your balance in public with a single tap, replacing amounts with bullet points.
-* **Dynamic Savings Rate:** Real-time calculation of your savings percentage relative to total income.
-* **Monthly Goal Tracker:** Set a customized monthly savings goal with a visual "On Track" status indicator.
+### Dashboard
 
-### 👨‍👩‍👧‍👦 Family Collaboration
-* **Invitation System:** Securely invite family members via email with a pending acceptance workflow.
-* **Cloud Sync:** Instant updates across all devices within the same family group ID.
-* **Currency Synchronization:** Unified currency settings for all household members.
+- **Monthly overview:** Balance, total income, total expenses and savings rate for the current month.
+- **Savings goal:** Set a monthly goal and see whether you are on track.
+- **Hidden balance:** One tap hides the balance amount.
 
-### 📊 Advanced Transaction Management
-* **Weekly Breakdown:** Intelligent algorithms that slice monthly budgets into weekly targets to ensure you never overspend.
-* **Categorized Tracking:** Separate management for Incomes and Expenses with customizable budget limits.
-* **7-Days Quick View:** Instant access to the most recent transactions to keep your daily spending in check.
-* **History View:** Easy access to you transactions history for up to 3 year filtered by year & month.
-* **Automated Monthly Reset:** On the first of every month, your spending totals reset while keeping your budget rows intact for a fresh start.
+### Budgets and Transactions
 
----
+- **Budgets by category:** Create a monthly budget for each expense and follow its progress.
+- **Weekly breakdown:** Each monthly budget is divided into weeks according to the number of days in each one, so it is easy to see which week went over.
+- **Recent actions:** Transactions from the last 7 days.
+- **History:** Transactions by month, for the current year and the four before it.
+- **Monthly reset:** Totals start from zero the first time the dashboard is opened in a new month. The budgets themselves are kept.
 
-## ☁️ Cloud Architecture & Tech Stack
-Allocash is built on a modern, scalable architecture:
-* **Language:** Kotlin (100%) for robust, idiomatic Android development.
-* **Backend:** Firebase Authentication for secure user management and Firestore for real-time, NoSQL document storage.
-* **UI/UX:** Material Design 3, featuring full **Dark Mode** support and custom-styled dialog components.
-* **Performance:** Optimized Firestore queries with composite indexing for high-speed data retrieval.
+### Family Sharing
 
----
+- **Invitations:** Invite a registered user by email address. The invitation appears inside the app, and they choose whether to accept.
+- **Shared data:** Everyone in the family sees the same budgets and transactions.
+- **Shared settings:** The currency and savings goal are copied to a new member when they join.
 
-## 📸 Screenshots
+### Account and Security
 
-<br>
-
-<p align="center">
-  <img src="Screenshots/img_home_page1.png" width="260" title="Main Dashboard"> 
-  <img src="Screenshots/img_home_page2.png" width="260" title="Budget Management" alt="">
-  <img src="Screenshots/img_home_page3.png" width="260" title="Welcome Screen">
-</p>
-
-<p align="center">
-  <img src="Screenshots/img_recent_actions.png" width="260" title="Recent Transactions">
-  <img src="Screenshots/img_enter_page.png" width="260" title="Detailed Analytics">
-  <img src="Screenshots/img_history.png" width="260" title="Monthly History">
-</p>
-
-<p align="center">
-  <img src="Screenshots/img_user.png" width="260" title="Personal Profile">
-  <img src="Screenshots/img_my_profile.png" width="260" title="Family Management">
-  <img src="Screenshots/img_accounts.png" width="260" title="App Settings">
-</p>
-
-<p align="center">
-  <img src="Screenshots/img_settings.png" width="260" title="User Identity">
-  <img src="Screenshots/img_dark_mode1.png" width="260" title="Dark Mode">
-  <img src="Screenshots/img_dark_mode2.png" width="260" title="Dark Mode">
-</p>
+- **Sign-in:** Email and password, with email verification and password reset.
+- **Smart login:** Optional unlock with fingerprint, face or device PIN. If it is cancelled, the password is required.
+- **Dark mode**
 
 ---
 
-## 🛠 Installation
-1. Clone the repository.
-2. Connect your Firebase project.
-3. Add your `google-services.json`.
-4. Build and Run.
+## Screenshots
+
+| Dashboard | Savings goal and income | Weekly breakdown |
+| :---: | :---: | :---: |
+| <img src="Screenshots/img_home_page1.png" width="240" alt="Dashboard with monthly balance"> | <img src="Screenshots/img_home_page2.png" width="240" alt="Savings goal and income list"> | <img src="Screenshots/img_home_page3.png" width="240" alt="Budget divided into weeks"> |
+
+| Recent actions | History | Login |
+| :---: | :---: | :---: |
+| <img src="Screenshots/img_recent_actions.png" width="240" alt="Transactions from the last 7 days"> | <img src="Screenshots/img_history.png" width="240" alt="Transactions by month"> | <img src="Screenshots/img_enter_page.png" width="240" alt="Login screen"> |
+
+| User menu | Profile | Family account |
+| :---: | :---: | :---: |
+| <img src="Screenshots/img_user.png" width="240" alt="User menu"> | <img src="Screenshots/img_my_profile.png" width="240" alt="Profile details"> | <img src="Screenshots/img_accounts.png" width="240" alt="Family members"> |
+
+| Settings | Dark mode dashboard | Dark mode budgets |
+| :---: | :---: | :---: |
+| <img src="Screenshots/img_settings.png" width="240" alt="Settings"> | <img src="Screenshots/img_dark_mode1.png" width="240" alt="Dashboard in dark mode"> | <img src="Screenshots/img_dark_mode2.png" width="240" alt="Budgets in dark mode"> |
 
 ---
 
-## 👨‍💻 Developed By
-**Mor Barak**
-*CS Student*
-Focused on building impactful, user-centric software solutions.
+## Tech Stack
 
+- **Language:** Kotlin
+- **UI:** Android Views (XML), Material Design 3
+- **Backend:** Firebase Authentication, Cloud Firestore
+- **Security:** AndroidX Biometric
+- **Testing:** JUnit
+- **Android version:** 9 (API 28) or later
+
+---
+
+## Getting Started
+
+**Requirements:** Android Studio and a Firebase project.
+
+1. Clone the repository and open it in Android Studio.
+2. In the Firebase Console, add an Android app with the package name `com.mor.allocash1`.
+3. Replace `app/google-services.json` with the file from your own Firebase project.
+4. Enable **Email/Password** sign-in under Authentication.
+5. Create a **Firestore** database and set security rules so that only signed-in family members can access their data.
+6. Run the app. The history and recent actions screens need Firestore indexes on `transactions` (`familyId` and `timestamp`). If one is missing, Firestore prints a link in Logcat that creates it.
+
+### Running the tests
+
+The unit tests cover the budget and weekly breakdown calculations.
+
+```bash
+./gradlew test
+```
+
+---
+
+## Author
+
+**Mor Barak**, Computer Science student at Afeka College of Engineering
+
+[Website](https://morbarak23.github.io) | [GitHub](https://github.com/MorBarak23)

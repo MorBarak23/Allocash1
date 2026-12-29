@@ -1,5 +1,6 @@
 package com.mor.allocash1.ui.fragments
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -206,6 +207,7 @@ class HomeFragment : Fragment(R.layout.fragment_home), OnActionUpdateListener {
     }
 
     // Listens to all actions and handles monthly resets automatically
+    @SuppressLint("NotifyDataSetChanged")
     private fun fetchDataFromFirebase() {
         // 1. Profile Listener
         FireStoreManager.listenToUserProfile {
@@ -240,7 +242,11 @@ class HomeFragment : Fragment(R.layout.fragment_home), OnActionUpdateListener {
         FireStoreManager.listenToTransactions { transactions ->
             if (isAdded && view != null) { // Essential safety check
                 ActionDatabase.updateTransactions(transactions)
+
+                // ---> THE FIX: Force BOTH adapters to redraw the new weekly slices <---
                 expenseAdapter.notifyDataSetChanged()
+                incomeAdapter.notifyDataSetChanged()
+
                 updateSummaryCards()
             }
         }
